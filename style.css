@@ -1,0 +1,609 @@
+
+
+
+/* CONFIGURAÇÃO GERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eeeeee;
+    color: #000;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #555;
+}
+
+
+/* PLANTA PRINCIPAL */
+
+.planta-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: auto;
+}
+
+.planta {
+    width: 100%;
+    aspect-ratio: 1440 / 1050;
+    position: relative;
+    overflow: hidden;
+    background: #d9d9d9;
+}
+
+
+/* CONFIGURAÇÃO DOS CÔMODOS */
+
+.comodo {
+    position: absolute;
+    display: block;
+
+    border: 8px solid #000;
+    border-radius: 0;
+
+    background: #fff;
+    color: #000;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    transition: box-shadow 0.25s ease,
+                filter 0.25s ease;
+
+    z-index: 2;
+}
+
+
+/* BRILHO AO PASSAR O MOUSE */
+
+.comodo:hover {
+    filter: brightness(1.05);
+
+    box-shadow:
+        0 0 8px #ffca05,
+        0 0 18px #ffca05,
+        0 0 30px rgba(255, 202, 5, 0.6);
+
+    z-index: 5;
+}
+
+
+/* CÔMODO SELECIONADO */
+
+.comodo.selecionado {
+    box-shadow:
+        0 0 8px #ffca05,
+        0 0 18px rgba(255, 202, 5, 0.8);
+}
+
+
+/* TEXTOS DOS CÔMODOS */
+
+
+/* CORREÇÃO DOS NOMES DOS CÔMODOS */
+
+.titulo {
+    position: absolute;
+
+    top: 6%;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    padding: 0 5px;
+
+    display: block;
+
+    text-align: center;
+    white-space: normal;
+
+    font-size: clamp(10px, 1.5vw, 22px);
+    font-weight: bold;
+
+    pointer-events: none;
+}
+
+
+/* OBJETOS */
+
+.objeto {
+    position: absolute;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #d9d9d9;
+
+    font-size: clamp(8px, 1.15vw, 17px);
+    font-weight: bold;
+
+    text-align: center;
+    padding: 4px;
+
+    pointer-events: none;
+}
+
+
+/* ================================= */
+/* RECEPÇÃO */
+/* ================================= */
+
+.recepcao {
+    left: 0;
+    top: 0;
+
+    width: 43.75%;
+    height: 58.76%;
+
+    background: #f7f7f7;
+}
+
+.recepcao .titulo {
+    top: 6%;
+    font-size: clamp(15px, 2.4vw, 34px);
+}
+
+.balcao {
+    top: 20.5%;
+    left: 31%;
+    width: 41%;
+    height: 19%;
+
+    font-size: clamp(12px, 2.2vw, 32px);
+}
+
+.cadeiras {
+    top: 43.5%;
+    left: 34%;
+    width: 35%;
+    height: 6%;
+
+    font-size: clamp(12px, 2.1vw, 30px);
+}
+
+.sofa {
+    top: 67.5%;
+    left: 40%;
+    width: 25%;
+    height: 21%;
+
+    background: #ff373d;
+
+    font-size: clamp(15px, 2.3vw, 34px);
+}
+
+
+/* ================================= */
+/* COPA */
+/* ================================= */
+
+.copa {
+    left: 43.75%;
+    top: 0;
+
+    width: 34.375%;
+    height: 38.67%;
+
+    background: #d9d9d9;
+}
+
+.copa .titulo {
+    top: 10%;
+    left: 13%;
+    width: 50%;
+}
+
+.pia-copa {
+    top: 2%;
+    right: 2%;
+    width: 28%;
+    height: 25%;
+
+    background: #fff;
+}
+
+.mesa-copa {
+    top: 33%;
+    left: 24%;
+    width: 52%;
+    height: 24%;
+
+    background: #fff;
+}
+
+.geladeira {
+    bottom: 0;
+    left: 0;
+    width: 27%;
+    height: 32%;
+
+    background: #fff;
+}
+
+.microondas {
+    bottom: 0;
+    right: 0;
+    width: 27%;
+    height: 31%;
+
+    background: #fff;
+}
+
+
+/* ================================= */
+/* BANHEIRO */
+/* ================================= */
+
+.banheiro {
+    left: 78.125%;
+    top: 0;
+
+    width: 21.875%;
+    height: 38.67%;
+
+    background: #fff;
+}
+
+.banheiro .titulo {
+    top: 47%;
+}
+
+.vaso {
+    top: 0;
+    left: 31%;
+    width: 38%;
+    height: 22%;
+}
+
+.pia-banheiro {
+    top: 59%;
+    right: 0;
+    width: 27%;
+    height: 25%;
+}
+
+
+/* ================================= */
+/* CORREDOR */
+/* ================================= */
+
+/* Parte horizontal */
+
+.corredor-horizontal {
+    position: absolute;
+
+    left: 43.75%;
+    top: 38.67%;
+
+    width: 56.25%;
+    height: 20.33%;
+
+    background: #d9d9d9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1;
+}
+
+.corredor-horizontal h2 {
+    color: #2cc45b;
+
+    font-size: clamp(16px, 2.5vw, 36px);
+    font-weight: bold;
+}
+
+
+/* Parte vertical */
+
+.corredor-vertical {
+    position: absolute;
+
+    left: 43.75%;
+    top: 59%;
+
+    width: 12.5%;
+    height: 41%;
+
+    background: #d9d9d9;
+
+    z-index: 1;
+}
+
+
+/* ================================= */
+/* ESCRITÓRIO */
+/* ================================= */
+
+.escritorio {
+    left: 0;
+    top: 58.76%;
+
+    width: 43.75%;
+    height: 41.24%;
+
+    background: #fff;
+}
+
+.escritorio .titulo {
+    top: 58%;
+}
+
+
+/* MESAS DE TRABALHO */
+
+.mesa-trabalho {
+    left: 0;
+    width: 39%;
+    height: 11%;
+}
+
+.mesa1 {
+    top: 9%;
+}
+
+.mesa2 {
+    top: 29%;
+}
+
+.mesa3 {
+    top: 52%;
+}
+
+.mesa4 {
+    top: 79%;
+}
+
+
+/* COMPUTADORES */
+
+.computadores {
+    top: 17%;
+    right: 22%;
+
+    width: 39%;
+    height: 13%;
+}
+
+
+/* CADEIRAS */
+
+.cadeiras-escritorio {
+    top: 32%;
+    left: 45%;
+
+    width: 20%;
+    height: 12%;
+}
+
+
+/* IMPRESSORA */
+
+.impressora {
+    top: 45%;
+    right: 0;
+
+    width: 26%;
+    height: 15%;
+}
+
+
+/* ARMÁRIO */
+
+.armario {
+    bottom: 2%;
+    right: 0;
+
+    width: 23%;
+    height: 29%;
+}
+
+
+/* ================================= */
+/* SALA DE REUNIÕES */
+/* ================================= */
+
+.reunioes {
+    left: 56.25%;
+    top: 59%;
+
+    width: 43.75%;
+    height: 41%;
+
+    background: #fff;
+}
+
+.reunioes .titulo {
+    left: 0;
+    right: 0;
+    bottom: 8%;
+    top: auto;
+
+    width: 100%;
+    text-align: center;
+}
+
+/* MESA CENTRAL */
+
+.mesa-reuniao {
+    top: 34%;
+    left: 10%;
+
+    width: 80%;
+    height: 24%;
+}
+
+
+/* SEIS CADEIRAS */
+
+.cadeira {
+    width: 15%;
+    height: 22%;
+
+    border: 5px solid #000;
+    background: #d9d9d9;
+}
+
+.cadeira1 {
+    top: 17%;
+    left: 27%;
+}
+
+.cadeira2 {
+    top: 17%;
+    right: 27%;
+}
+
+.cadeira3 {
+    top: 34%;
+    left: 4%;
+}
+
+.cadeira4 {
+    top: 34%;
+    right: 4%;
+}
+
+.cadeira5 {
+    bottom: 24%;
+    left: 25%;
+}
+
+.cadeira6 {
+    bottom: 24%;
+    right: 25%;
+}
+
+
+/* TELEVISÃO */
+
+.tv {
+    left: 3%;
+    bottom: 2%;
+
+    width: 21%;
+    height: 31%;
+
+    background: #ff373d;
+}
+
+
+/* ================================= */
+/* PAINEL DE INFORMAÇÕES */
+/* ================================= */
+
+.painel {
+    max-width: 1440px;
+    margin: 25px auto;
+
+    padding: 22px;
+
+    background: #fff;
+    border-left: 7px solid #ffca05;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.informacoes h2 {
+    margin-bottom: 8px;
+}
+
+.informacoes p {
+    color: #555;
+    line-height: 1.5;
+}
+
+
+/* BOTÃO DE ÁUDIO */
+
+#ouvir {
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #000;
+    color: #fff;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#ouvir:hover:not(:disabled) {
+    background: #444;
+}
+
+#ouvir:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    color: #666;
+    padding: 15px;
+}
+
+
+/* ================================= */
+/* RESPONSIVIDADE */
+/* ================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .planta-container {
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+
+    .planta {
+        width: 850px;
+        max-width: none;
+    }
+
+    .painel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #ouvir {
+        width: 100%;
+    }
+
+}
+
+/* CORREÇÃO DOS NOMES DOS CÔMODOS */
+

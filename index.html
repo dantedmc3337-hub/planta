@@ -1,0 +1,295 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planta Baixa Interativa</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Planta Baixa Interativa</h1>
+        <p>Passe o mouse e clique nos cômodos para conhecer os ambientes.</p>
+    </header>
+
+    <main>
+
+        <div class="planta-container">
+
+            <section class="planta">
+
+                <!-- RECEPÇÃO -->
+                <button class="comodo recepcao" data-room="recepcao">
+
+                    <span class="titulo">Recepção</span>
+
+                    <span class="objeto balcao">
+                        Balcão de<br>atendimento
+                    </span>
+
+                    <span class="objeto cadeiras">Cadeiras</span>
+
+                    <span class="objeto sofa">Sofá</span>
+
+                </button>
+
+                <!-- COPA -->
+                <button class="comodo copa" data-room="copa">
+
+                    <span class="titulo">Copa</span>
+
+                    <span class="objeto pia-copa">Pia</span>
+
+                    <span class="objeto mesa-copa">Mesa</span>
+
+                    <span class="objeto geladeira">Geladeira</span>
+
+                    <span class="objeto microondas">Micro-Ondas</span>
+
+                </button>
+
+                <!-- BANHEIRO -->
+                <button class="comodo banheiro" data-room="banheiro">
+
+                    <span class="titulo">Banheiro</span>
+
+                    <span class="objeto vaso">Vaso</span>
+
+                    <span class="objeto pia-banheiro">Pia</span>
+
+                </button>
+
+                <!-- CORREDOR HORIZONTAL -->
+                <div class="corredor-horizontal">
+                    <h2>Corredor</h2>
+                </div>
+
+                <!-- CORREDOR VERTICAL -->
+                <div class="corredor-vertical"></div>
+
+                <!-- ESCRITÓRIO -->
+                <button class="comodo escritorio" data-room="escritorio">
+
+                    <span class="titulo">Escritório</span>
+
+                    <span class="objeto mesa-trabalho mesa1">
+                        Mesa de Trabalho
+                    </span>
+
+                    <span class="objeto mesa-trabalho mesa2">
+                        Mesa de Trabalho
+                    </span>
+
+                    <span class="objeto mesa-trabalho mesa3">
+                        Mesa de Trabalho
+                    </span>
+
+                    <span class="objeto mesa-trabalho mesa4">
+                        Mesa de Trabalho
+                    </span>
+
+                    <span class="objeto computadores">
+                        Computadores
+                    </span>
+
+                    <span class="objeto cadeiras-escritorio">
+                        Cadeiras
+                    </span>
+
+                    <span class="objeto impressora">
+                        Impressora
+                    </span>
+
+                    <span class="objeto armario">
+                        Armário
+                    </span>
+
+                </button>
+
+                <!-- SALA DE REUNIÕES -->
+                <button class="comodo reunioes" data-room="reunioes">
+
+                    <span class="titulo">Sala de Reuniões</span>
+
+                    <span class="objeto mesa-reuniao">
+                        Mesa de Reunião
+                    </span>
+
+                    <span class="objeto cadeira cadeira1"></span>
+                    <span class="objeto cadeira cadeira2"></span>
+                    <span class="objeto cadeira cadeira3"></span>
+                    <span class="objeto cadeira cadeira4"></span>
+                    <span class="objeto cadeira cadeira5"></span>
+                    <span class="objeto cadeira cadeira6"></span>
+
+                    <span class="objeto tv">TV</span>
+
+                </button>
+
+            </section>
+
+        </div>
+
+        <!-- PAINEL DE INFORMAÇÕES -->
+        <section class="painel">
+
+            <div class="informacoes">
+
+                <h2 id="titulo-painel">
+                    Conheça os ambientes
+                </h2>
+
+                <p id="texto-painel">
+                    Clique em um cômodo da planta para descobrir
+                    o que existe dentro dele.
+                </p>
+
+            </div>
+
+            <button id="ouvir" disabled>
+                🔊 Ouvir novamente
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Planta Baixa Interativa
+    </footer>
+
+    <script>
+
+        // INFORMAÇÕES DOS CÔMODOS
+
+        const ambientes = {
+
+            recepcao: {
+                titulo: "Recepção",
+                texto: "A recepção possui um balcão de atendimento, cadeiras para espera e um sofá para acomodar os visitantes."
+            },
+
+            copa: {
+                titulo: "Copa",
+                texto: "A copa possui uma pia, uma mesa, uma geladeira e um micro-ondas. É o espaço destinado às refeições dos funcionários."
+            },
+
+            banheiro: {
+                titulo: "Banheiro",
+                texto: "O banheiro possui um vaso sanitário e uma pia para higiene pessoal."
+            },
+
+            escritorio: {
+                titulo: "Escritório",
+                texto: "O escritório possui quatro mesas de trabalho, computadores, cadeiras, uma impressora e um armário."
+            },
+
+            reunioes: {
+                titulo: "Sala de Reuniões",
+                texto: "A sala de reuniões possui uma mesa central, seis cadeiras e uma televisão para apresentações e reuniões da equipe."
+            }
+
+        };
+
+
+        // ELEMENTOS DO PAINEL
+
+        const tituloPainel = document.getElementById("titulo-painel");
+
+        const textoPainel = document.getElementById("texto-painel");
+
+        const ouvirBotao = document.getElementById("ouvir");
+
+
+        // TEXTO ATUAL DA NARRAÇÃO
+
+        let textoAtual = "";
+
+
+        // FUNÇÃO DE VOZ
+
+        function falarDescricao() {
+
+            if (!textoAtual || !("speechSynthesis" in window)) {
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            const fala = new SpeechSynthesisUtterance(textoAtual);
+
+            fala.lang = "pt-BR";
+            fala.rate = 1;
+
+            window.speechSynthesis.speak(fala);
+
+        }
+
+
+        // CLIQUE NOS CÔMODOS
+
+        const comodos = document.querySelectorAll(".comodo");
+
+        comodos.forEach(function(comodo) {
+
+            comodo.addEventListener("click", function() {
+
+                const nome = comodo.dataset.room;
+
+                const ambiente = ambientes[nome];
+
+                if (!ambiente) {
+                    return;
+                }
+
+                // Atualiza as informações
+
+                tituloPainel.textContent = ambiente.titulo;
+
+                textoPainel.textContent = ambiente.texto;
+
+                textoAtual = ambiente.titulo + ". " + ambiente.texto;
+
+                // Ativa o botão de áudio
+
+                ouvirBotao.disabled = false;
+
+                // Remove a seleção anterior
+
+                comodos.forEach(function(item) {
+                    item.classList.remove("selecionado");
+                });
+
+                // Marca o cômodo selecionado
+
+                comodo.classList.add("selecionado");
+
+                // Lê a descrição
+
+                falarDescricao();
+
+            });
+
+        });
+
+
+        // BOTÃO PARA REPETIR A NARRAÇÃO
+
+        ouvirBotao.addEventListener("click", function() {
+
+            falarDescricao();
+
+        });
+
+    </script>
+
+</body>
+</html>
